@@ -58,7 +58,7 @@ pub enum Message {
     OpenWebsite(String),
     Error(AppError),
     CloseContextPage,
-    Surface(surface::Action),
+    Surface(surface::Action<Message>),
 }
 
 #[derive(Clone, Debug)]
@@ -631,9 +631,7 @@ impl cosmic::Application for App {
                 self.core.window.show_context = !self.core.window.show_context;
             }
             Message::Surface(a) => {
-                return cosmic::task::message(cosmic::Action::Cosmic(
-                    cosmic::app::Action::Surface(a),
-                ));
+                return cosmic::task::message(cosmic::Action::Surface(a));
             }
         }
 
